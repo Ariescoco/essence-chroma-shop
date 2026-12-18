@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="shop-token" content="__CSRF__">
+<title data-i18n="title">精粹炫彩助手</title><style>
+:root{color-scheme:dark;--bg:#0c1119;--panel:#121a25;--panel2:#1a2635;--line:#29384a;--text:#eff6ff;--muted:#9caec5;--blue:#68d8ff;--accent:#007cae;font-family:"Segoe UI","Microsoft YaHei",sans-serif;}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#163c56 0,transparent 42%),var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:2;border-bottom:1px solid #29384a;background:#0d1420ed;backdrop-filter:blur(15px)}
+.bar{max-width:1560px;margin:auto;padding:17px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.mark{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#143b4f;color:#7be1ff;font-size:21px;box-shadow:inset 0 0 0 1px #26596d}
+h1{font-size:20px;margin:0;letter-spacing:.4px}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.wallet{white-space:nowrap;border:1px solid #28536b;background:#112a38;border-radius:12px;padding:9px 14px;display:flex;gap:9px;align-items:center;font-size:13px;color:#b9d7e6}.wallet strong{font-size:20px;color:var(--blue);font-variant-numeric:tabular-nums}
+main{max-width:1560px;margin:auto;padding:30px 28px 60px}.heading{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+h2{margin:0 0 9px;font-size:30px;letter-spacing:-.4px}.lead{color:var(--muted);font-size:14px;margin:0;line-height:1.6}
+.control{display:flex;align-items:center;gap:9px;flex-wrap:wrap}input{background:#151e2b;border:1px solid var(--line);border-radius:9px;padding:12px 14px;color:var(--text);font:inherit;min-width:230px}
+button{background:#223245;color:#eef7ff;border:1px solid #3a526a;border-radius:8px;padding:10px 15px;cursor:pointer;font:inherit;font-weight:600;transition:background .16s,border-color .16s,transform .16s}
+button:hover:not(:disabled){background:#2c4961;border-color:#68d8ff;transform:translateY(-1px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
+.metric{background:#111c29;border:1px solid var(--line);border-radius:13px;padding:17px 19px}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.2px;margin-bottom:8px}.metric strong{font-size:27px;font-variant-numeric:tabular-nums}.metric strong.cost{color:var(--blue)}
+.rows{display:grid;gap:14px}.skinrow{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:start}
+.skininfo{min-width:0}.skinimage{display:block;width:100%;height:125px;object-fit:cover;object-position:center 30%;border-radius:10px;background:#202c37}
+.champion{color:#91b4c8;font-size:12px;margin-top:11px}.skinname{font-size:15px;font-weight:700;line-height:1.4;margin:4px 0 6px}.count{color:var(--muted);font-size:12px}
+.options{display:grid;grid-template-columns:repeat(7,minmax(100px,1fr));gap:9px;align-items:stretch}.chroma{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:left;padding:0;overflow:hidden;background:#192535;border:1px solid #314256;border-radius:10px;cursor:pointer}
+.chroma:hover:not(:disabled){background:#23384c;box-shadow:0 0 0 1px #51c3ea;transform:translateY(-2px)}
+.art{position:relative;display:grid;place-items:center;height:140px;background:radial-gradient(ellipse at center,#43596b,#1c2b3a 65%,#14202d);overflow:hidden}.art img{display:block;max-width:100%;max-height:100%;height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 5px 8px #0006)}
+.cinfo{padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px;flex:1}.cname{font-size:12px;line-height:1.3;min-height:28px;overflow-wrap:anywhere}.swatches{display:flex;gap:4px;align-items:center;min-height:16px}.swatch{height:15px;width:15px;border-radius:50%;border:1px solid #ffffff60;box-shadow:0 1px 4px #0006}.price{font-size:13px;color:var(--blue);font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:auto}.buyword{font-size:12px;color:#d7edfa}
+.status{padding:14px 17px;margin:12px 0 20px;border-radius:10px;border:1px solid #355773;background:#142d3d;color:#c0eaff;line-height:1.5}.status.error{border-color:#864e4e;background:#3b222a;color:#ffd7d7}.status.success{border-color:#396a5e;background:#173a32;color:#c8f9e3}.hidden{display:none!important}.empty{padding:45px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.footer{color:var(--muted);font-size:12px;margin-top:22px;line-height:1.6}
+dialog{border:1px solid #4c6b84;background:#162232;color:var(--text);border-radius:17px;padding:24px;max-width:430px;width:calc(100% - 32px);box-shadow:0 20px 65px #0009}dialog::backdrop{background:#050a11c9;backdrop-filter:blur(3px)}
+.dialoghead{font-size:20px;margin:0 0 18px}.preview{display:flex;gap:18px;align-items:center;margin-bottom:20px}.preview img{width:118px;height:138px;object-fit:contain;background:#263b4c;border-radius:10px}.preview h3{font-size:16px;line-height:1.5;margin:0 0 9px}.preview p{font-size:13px;color:var(--muted);margin:2px 0}.preview strong{font-size:24px;color:var(--blue)}.dialogbuttons{display:flex;justify-content:end;gap:8px}.primary{background:#086b92;border-color:#2ab6e8;color:#fff}.primary:hover:not(:disabled){background:#0983b0}.hint{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 18px}
+@media(max-width:1100px){.options{grid-template-columns:repeat(5,minmax(100px,1fr))}}@media(max-width:800px){main{padding:20px 16px}.bar{padding:12px 16px}.skinrow{grid-template-columns:130px 1fr;gap:12px}.options{grid-template-columns:repeat(3,minmax(90px,1fr))}.art{height:120px}.summary{gap:7px}.metric{padding:12px}.metric strong{font-size:20px}.wallet strong{font-size:16px}}@media(max-width:530px){.skinrow{grid-template-columns:1fr}.skininfo{display:grid;grid-template-columns:90px 1fr;column-gap:12px;align-items:center}.skinimage{height:78px;grid-row:span 3}.champion{margin:0}.options{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:112px}.wallet{padding:6px 9px;flex-direction:column;gap:2px}.sub{display:none}h1{font-size:17px}h2{font-size:25px}}
+
+/* Grouped catalogue and batch selection */
+main{padding-bottom:150px}.hero-group{margin:0 0 22px;border:1px solid #30465b;border-radius:16px;overflow:hidden;background:#101a26}
+.herohead{padding:15px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#182b3c;border-bottom:1px solid #344b61}
+.hero-title{font-size:19px;margin:0;line-height:1.3}.hero-meta{font-size:12px;color:var(--muted);margin-top:4px}.hero-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.hero-group .skinrow{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px;background:#121c29}.hero-group .skinrow:last-child{border-bottom:0}
+.hero-group .skinname{margin-top:3px}.skin-tools{display:flex;flex-direction:column;gap:6px;margin-top:10px}.small{font-size:12px;padding:7px 9px;line-height:1.25}.outline{background:transparent;border-color:#4a6579}.outline:hover:not(:disabled){background:#244054}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+.tabs{display:flex;gap:5px;background:#101923;border:1px solid var(--line);border-radius:10px;padding:4px}
+.tabbtn{border:0;background:transparent;color:var(--muted);padding:10px 15px;font-size:13px}.tabbtn.active{background:#263d50;color:#eaf8ff;box-shadow:0 0 0 1px #42677e}
+.chroma{position:relative;cursor:default;transform:none!important}.chroma.selected{border-color:#64d5ff;background:#1b384c;box-shadow:inset 0 0 0 1px #64d5ff}.chroma.pending{opacity:.65}
+.art{cursor:pointer}.art:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}.pickbox{position:absolute;z-index:1;top:8px;right:8px;width:20px;height:20px;min-width:0;padding:0;margin:0;accent-color:#1bb4eb;cursor:pointer;box-shadow:0 1px 5px #0007}
+.cinfo .price{gap:6px}.quick{font-size:11px;font-weight:700;padding:4px 8px;min-width:42px;background:#21435a;border:1px solid #3d6680;border-radius:6px}.quick:disabled{opacity:.45}
+.batchdock{position:fixed;bottom:0;left:0;right:0;z-index:3;background:#111b28f7;backdrop-filter:blur(14px);border-top:1px solid #3a5369;box-shadow:0 -10px 35px #0004}
+.dockinner{max-width:1560px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 28px;min-height:80px}.dockleft{min-width:0;flex:1}.docktitle{font-size:15px;font-weight:700;margin-bottom:5px}.docktext{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}.docktext.error{color:#ffc4b9}.docktext.success{color:#9fe9c4}.dockactions{display:flex;align-items:center;gap:9px;flex-shrink:0}.dockprice{font-size:22px;color:var(--blue);font-weight:700;margin-right:5px}
+.progressline{height:5px;background:#314253;border-radius:6px;margin-top:8px;overflow:hidden;max-width:530px}.progressline div{height:100%;background:#69d6ff;transition:width .25s;width:0%}
+dialog{max-width:560px}.batch-detail{max-height:300px;overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}.batch-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid #28384a}.batch-item:last-child{border:0}.batch-item img{width:43px;height:43px;object-fit:contain;background:#263a4d;border-radius:5px;flex-shrink:0}.batch-item div{flex:1;font-size:12px;min-width:0}.batch-item strong{font-size:13px;color:var(--blue);white-space:nowrap}.batch-totals{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.batch-totals strong{font-size:29px;color:var(--blue)}.warn{color:#ffd2a8;font-size:12px;margin:10px 0}
+@media(max-width:800px){.herohead{padding:12px}.hero-title{font-size:17px}.dockinner{padding:12px 16px}.dockprice{font-size:18px}.dockactions{gap:5px}.dockactions button{padding:9px}.headbuttons{flex-wrap:wrap}}
+@media(max-width:530px){main{padding-bottom:145px}.skin-tools{grid-column:1/-1;flex-direction:row;margin:6px 0 0}.skin-tools button{flex:1}.dockinner{align-items:start;flex-wrap:wrap;gap:8px}.dockactions{width:100%;justify-content:flex-end}.hero-actions{width:100%;justify-content:flex-end}.tabs{width:100%}.tabbtn{flex:1}.batch-detail{max-height:230px}.cinfo{padding:6px}.quick{padding:4px 5px}}
+
+.head-controls{display:flex;align-items:center;justify-content:end;gap:10px;flex-wrap:wrap}
+.language-picker{background:#151e2b;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:8px 10px;font:inherit}
+#search{width:min(300px,100%)}
+@media(max-width:570px){.bar{flex-wrap:wrap}.head-controls{justify-content:start}.bar .wallet{padding:5px 10px}}
+</style></head><body>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">◆</div>
+      <div><h1 data-i18n="title">精粹炫彩助手</h1><div class="sub" data-i18n="subtitle"></div></div>
+    </div>
+    <div class="head-controls">
+      <select id="language" class="language-picker" data-i18n-label="language" aria-label="界面语言">
+        <option value="zh" lang="zh-Hans">中文</option>
+        <option value="en" lang="en">English</option>
+      </select>
+      <div class="wallet"><span data-i18n="essence"></span><strong id="balance">—</strong></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="heading">
+    <div><h2 data-i18n="heading"></h2><p class="lead" data-i18n="intro"></p></div>
+    <div class="control">
+      <input id="search" type="search" data-i18n-label="search" data-i18n-placeholder="search">
+      <button id="refresh" data-i18n="refresh"></button>
+    </div>
+  </div>
+  <div class="modebar">
+    <div class="tabs">
+      <button id="alltab" class="tabbtn active" data-i18n="all" aria-pressed="true"></button>
+      <button id="zerotab" class="tabbtn" data-i18n="zero" aria-pressed="false"></button>
+    </div>
+    <div id="filtered" class="lead"></div>
+  </div>
+  <div class="summary">
+    <div class="metric"><span data-i18n="championsSkins"></span><strong id="total">—</strong></div>
+    <div class="metric"><span data-i18n="available"></span><strong id="options">—</strong></div>
+    <div class="metric"><span data-i18n="totalCost"></span><strong class="cost" id="cost">—</strong></div>
+  </div>
+  <div id="status" class="status" role="status"></div>
+  <div id="rows"></div>
+  <div class="footer" data-i18n="footer"></div>
+</main>
+<div class="batchdock">
+  <div class="dockinner">
+    <div class="dockleft">
+      <div id="docktitle" class="docktitle"></div>
+      <div id="docktext" class="docktext"></div>
+      <div id="progressline" class="progressline hidden"><div id="progressbar"></div></div>
+    </div>
+    <div class="dockactions">
+      <span id="dockprice" class="dockprice">◆ 0</span>
+      <button id="clear" class="outline" data-i18n="clear"></button>
+      <button id="buyselected" class="primary" data-i18n="buySelected" disabled></button>
+    </div>
+  </div>
+</div>
+<dialog id="confirm" aria-labelledby="modalTitle">
+  <h2 id="modalTitle" class="dialoghead"></h2>
+  <div class="batch-totals"><span id="modalCount"></span><strong id="modalPrice"></strong></div>
+  <div id="modalBalance" class="lead"></div>
+  <div class="batch-detail" id="modalList"></div>
+  <p class="hint" data-i18n="confirmHint"></p>
+  <div id="modalWarning" class="warn hidden"></div>
+  <div class="dialogbuttons">
+    <button id="cancel" data-i18n="cancel"></button>
+    <button id="purchase" class="primary"></button>
+  </div>
+</dialog>
+<script defer src="/i18n.js"></script>
+<script defer src="/app.js"></script>
+</body></html>
